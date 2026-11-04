@@ -407,73 +407,64 @@
       "module": "Installation d'applications (winget)",
       "categorie": "Chercher",
       "commande": "winget search",
-      "description": "Chercher une application",
+      "description": "Rechercher les paquets disponibles dans le dépôt WinGet",
       "exemples": [
-        "winget search firefox"
-      ],
-      "aValider": true
+        "winget search nom_du_paquet"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Chercher",
       "commande": "winget show",
-      "description": "Voir les détails d'une application",
+      "description": "Afficher les détails d'un paquet : version, éditeur, licence et URL d'installation",
       "exemples": [
-        "winget show --id Mozilla.Firefox"
-      ],
-      "aValider": true
+        "winget show --id nom_du_paquet"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Installer / désinstaller",
       "commande": "winget install",
-      "description": "Installer une application",
+      "description": "Installer le paquet spécifié en le téléchargeant et en le configurant automatiquement",
       "exemples": [
-        "winget install --id Mozilla.Firefox -e",
-        "winget install --id 7zip.7zip -e --silent --accept-package-agreements --accept-source-agreements"
-      ],
-      "aValider": true
+        "winget install --id nom_du_paquet -e"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Installer / désinstaller",
       "commande": "winget uninstall",
-      "description": "Désinstaller une application",
+      "description": "Désinstaller le paquet spécifié du système",
       "exemples": [
-        "winget uninstall --id Mozilla.Firefox"
-      ],
-      "aValider": true
+        "winget uninstall --id nom_du_paquet"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Consulter / mettre à jour",
       "commande": "winget list",
-      "description": "Lister les applications installées",
+      "description": "Afficher tous les logiciels installés sur le système",
       "exemples": [
-        "winget list",
-        "winget list firefox"
-      ],
-      "aValider": true
+        "winget list"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Consulter / mettre à jour",
       "commande": "winget upgrade",
-      "description": "Voir les mises à jour disponibles",
+      "description": "Afficher les logiciels installés qui ont une version plus récente disponible",
       "exemples": [
         "winget upgrade"
-      ],
-      "aValider": true
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Consulter / mettre à jour",
       "commande": "winget upgrade --id",
-      "description": "Mettre à jour une application",
+      "description": "Mettre à jour le paquet spécifié vers la dernière version disponible",
       "exemples": [
-        "winget upgrade --id Mozilla.Firefox"
-      ],
-      "aValider": true
+        "winget upgrade --id nom_du_paquet"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
@@ -482,28 +473,34 @@
       "description": "Mettre à jour toutes les applications",
       "exemples": [
         "winget upgrade --all"
-      ],
-      "aValider": true
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Exporter / importer",
       "commande": "winget export",
-      "description": "Sauvegarder la liste des applications",
+      "description": "Exporter les applications installées dans un fichier pour les réinstaller sur un autre poste",
       "exemples": [
-        "winget export -o \"C:\\apps.json\""
-      ],
-      "aValider": true
+        "winget export -o apps.json"
+      ]
     },
     {
       "module": "Installation d'applications (winget)",
       "categorie": "Exporter / importer",
       "commande": "winget import",
-      "description": "Réinstaller les applications d'une liste",
+      "description": "Importer une liste d'applications et les réinstaller sur un autre poste",
       "exemples": [
-        "winget import -i \"C:\\apps.json\""
-      ],
-      "aValider": true
+        "winget import -i apps.json"
+      ]
+    },
+    {
+      "module": "Installation d'applications (winget)",
+      "categorie": "Consulter / mettre à jour",
+      "commande": "winget --version",
+      "description": "Afficher la version installée de WinGet",
+      "exemples": [
+        "winget --version"
+      ]
     },
     {
       "module": "Commandes de base",
