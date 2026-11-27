@@ -10,7 +10,12 @@
     "Maintenance",
     "CIM",
     "Installation d'applications (winget)",
-    "Commandes de base"
+    "Commandes de base",
+    "Scripts et PowerShell 7",
+    "Active Directory",
+    "Stratégies de groupe (GPO)",
+    "Partages SMB",
+    "Exécution à distance"
   ],
   "commandes": [
     {
@@ -504,12 +509,70 @@
     },
     {
       "module": "Commandes de base",
+      "categorie": "Obtenir de l'aide",
+      "commande": "Get-Help",
+      "description": "Afficher la documentation d'une commande",
+      "exemples": [
+        "Get-Help Get-ChildItem",
+        "Get-Help Get-ChildItem -Examples"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Obtenir de l'aide",
+      "commande": "Get-Command",
+      "description": "Trouver une commande par son verbe ou son nom",
+      "exemples": [
+        "Get-Command -Noun Service",
+        "Get-Command -Module ActiveDirectory"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Obtenir de l'aide",
+      "commande": "Get-Member",
+      "description": "Voir les propriétés et méthodes d'un objet",
+      "exemples": [
+        "Get-Process | Get-Member"
+      ]
+    },
+    {
+      "module": "Commandes de base",
       "categorie": "Explorer",
       "commande": "Get-ChildItem",
-      "description": "Lister le contenu d'un dossier",
+      "description": "Lister le contenu d'un dossier (-Force = fichiers cachés)",
       "exemples": [
         "Get-ChildItem \"C:\\Scripts\"",
-        "Get-ChildItem -Path \"C:\\Scripts\" -Filter *.txt -Recurse"
+        "Get-ChildItem -Path \"C:\\Scripts\" -Filter *.txt -Recurse",
+        "Get-ChildItem -Path \"C:\\Scripts\" -Force"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Explorer",
+      "commande": "Set-Location",
+      "description": "Changer de dossier courant (alias : cd)",
+      "exemples": [
+        "Set-Location -Path \"C:\\Windows\""
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Explorer",
+      "commande": "Get-Location",
+      "description": "Afficher le dossier courant (alias : pwd)",
+      "exemples": [
+        "Get-Location"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Explorer",
+      "commande": "Get-Item",
+      "description": "Obtenir un fichier ou un dossier précis (taille, dates…)",
+      "exemples": [
+        "$info = Get-Item \"C:\\Windows\\System32\"",
+        "$info.LastWriteTime"
       ]
     },
     {
@@ -537,6 +600,44 @@
       "description": "Vérifier si un fichier ou dossier existe",
       "exemples": [
         "if (-not (Test-Path \"C:\\Scripts\")) { New-Item -Path \"C:\\Scripts\" -ItemType Directory }"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Copier / déplacer / supprimer",
+      "commande": "Copy-Item",
+      "description": "Copier un fichier ou un dossier",
+      "exemples": [
+        "Copy-Item -Path \"C:\\Scripts\\notes.txt\" -Destination \"C:\\Sauvegarde\"",
+        "Copy-Item -Path \"C:\\Scripts\" -Destination \"C:\\Scripts2\" -Recurse"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Copier / déplacer / supprimer",
+      "commande": "Move-Item",
+      "description": "Déplacer un fichier ou un dossier",
+      "exemples": [
+        "Move-Item -Path \"C:\\Scripts\\notes.txt\" -Destination \"C:\\Archives\""
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Copier / déplacer / supprimer",
+      "commande": "Rename-Item",
+      "description": "Renommer un fichier ou un dossier",
+      "exemples": [
+        "Rename-Item -Path \"C:\\Scripts\\notes.txt\" -NewName \"MesNotes.txt\""
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Copier / déplacer / supprimer",
+      "commande": "Remove-Item",
+      "description": "Supprimer un fichier ou un dossier (-Recurse pour son contenu)",
+      "exemples": [
+        "Remove-Item -Path \"C:\\Scripts\\notes.txt\"",
+        "Remove-Item -Path \"C:\\Scripts\" -Recurse -WhatIf"
       ]
     },
     {
@@ -578,6 +679,25 @@
     },
     {
       "module": "Commandes de base",
+      "categorie": "Lire / écrire un fichier",
+      "commande": "Clear-Content",
+      "description": "Vider un fichier sans le supprimer",
+      "exemples": [
+        "Clear-Content -Path \"C:\\Scripts\\notes.txt\""
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Lire / écrire un fichier",
+      "commande": "Import-Csv / Export-Csv",
+      "description": "Lire ou écrire un fichier CSV (une ligne = un objet)",
+      "exemples": [
+        "$employes = Import-Csv -Path \"C:\\Scripts\\employes.csv\" -Delimiter \";\"",
+        "Get-Service | Export-Csv -Path \"C:\\Scripts\\services.csv\" -NoTypeInformation"
+      ]
+    },
+    {
+      "module": "Commandes de base",
       "categorie": "Afficher / demander",
       "commande": "Write-Host",
       "description": "Afficher un message",
@@ -606,6 +726,24 @@
     },
     {
       "module": "Commandes de base",
+      "categorie": "Afficher / demander",
+      "commande": "Write-Output",
+      "description": "Envoyer un résultat dans le pipeline (affiché à la fin)",
+      "exemples": [
+        "Write-Output \"Bonjour, $nom !\""
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Afficher / demander",
+      "commande": "Clear-Host",
+      "description": "Effacer la console (alias : cls)",
+      "exemples": [
+        "Clear-Host"
+      ]
+    },
+    {
+      "module": "Commandes de base",
       "categorie": "Filtrer / trier / exporter",
       "commande": "Where-Object",
       "description": "Filtrer des résultats",
@@ -629,6 +767,554 @@
       "description": "Choisir des colonnes ou les premiers résultats",
       "exemples": [
         "Get-Process | Select-Object Name, Id -First 5"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Filtrer / trier / exporter",
+      "commande": "ForEach-Object",
+      "description": "Faire une action sur chaque objet du pipeline ($_ = objet courant)",
+      "exemples": [
+        "Get-Content \"C:\\Scripts\\liste.txt\" | ForEach-Object { Write-Host \"Ligne : $_\" }"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Filtrer / trier / exporter",
+      "commande": "Measure-Object",
+      "description": "Compter, additionner, calculer une moyenne",
+      "exemples": [
+        "(Get-ChildItem \"C:\\Scripts\" | Measure-Object).Count",
+        "Get-ChildItem \"C:\\Scripts\" | Measure-Object -Property Length -Sum -Average"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Chaînes de caractères",
+      "commande": ".Split()",
+      "description": "Découper une chaîne selon un séparateur",
+      "exemples": [
+        "$elements = \"Nom;Prenom;12345\".Split(\";\")",
+        "$elements[0]"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Chaînes de caractères",
+      "commande": ".Substring()",
+      "description": "Extraire une partie d'une chaîne (index de départ, longueur)",
+      "exemples": [
+        "\"123456789\".Substring(3, 3)"
+      ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Chaînes de caractères",
+      "commande": "$( )",
+      "description": "Insérer une expression ou une propriété dans une chaîne",
+      "exemples": [
+        "Write-Host \"Processus : $($process.Name) (PID $($process.Id))\""
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Configurer",
+      "commande": "$PSVersionTable.PSVersion",
+      "description": "Afficher la version de PowerShell utilisée",
+      "exemples": [
+        "$PSVersionTable.PSVersion"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Configurer",
+      "commande": "Set-ExecutionPolicy",
+      "description": "Autoriser l'exécution des scripts (RemoteSigned = scripts locaux)",
+      "exemples": [
+        "Set-ExecutionPolicy -ExecutionPolicy RemoteSigned",
+        "Get-ExecutionPolicy"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Configurer",
+      "commande": "Import-Module",
+      "description": "Charger un module de commandes",
+      "exemples": [
+        "Import-Module ActiveDirectory"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Exécuter un script",
+      "commande": ".\\MonScript.ps1",
+      "description": "Lancer un script du dossier courant (avec ou sans arguments)",
+      "exemples": [
+        ".\\MonScript.ps1",
+        ".\\MonScript.ps1 -nom \"Alice\" -age 30"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Exécuter un script",
+      "commande": "param( )",
+      "description": "Déclarer les paramètres attendus d'un script ou d'une fonction",
+      "exemples": [
+        "param (\n    [Parameter(Mandatory)] [string] $CheminDossier,\n    [int] $TailleMax = 1MB\n)"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Exécuter un script",
+      "commande": "$args",
+      "description": "Tableau de tous les arguments passés au script",
+      "exemples": [
+        "$args.Count",
+        "foreach ($arg in $args) { Write-Host \"Argument : $arg\" }"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Paramètres communs",
+      "commande": "-WhatIf",
+      "description": "Simuler la commande sans rien changer",
+      "exemples": [
+        "Remove-Item \"C:\\Temp\\fichier.txt\" -WhatIf"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Paramètres communs",
+      "commande": "-Confirm",
+      "description": "Demander (ou non, avec :$false) une confirmation",
+      "exemples": [
+        "Remove-Item \"C:\\Temp\\fichier.txt\" -Confirm",
+        "Remove-ADUser -Identity jdoe -Confirm:$false"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Fonctions",
+      "commande": "function",
+      "description": "Créer une fonction réutilisable (avec paramètres et valeur de retour)",
+      "exemples": [
+        "function Carre ($nombre) {\n    return $nombre * $nombre\n}",
+        "Carre 5"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Conditions",
+      "commande": "if / elseif / else",
+      "description": "Comparateurs : -eq -ne -lt -le -gt -ge -like ; logique : -and -or -not",
+      "exemples": [
+        "if ($age -lt 18) {\n    Write-Output \"Mineur\"\n} elseif ($age -lt 65) {\n    Write-Output \"Majeur\"\n} else {\n    Write-Output \"Senior\"\n}"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Conditions",
+      "commande": "switch",
+      "description": "Choisir parmi plusieurs valeurs (pratique pour un menu)",
+      "exemples": [
+        "switch ($choix) {\n    \"1\" { Write-Host \"Option 1\" }\n    \"q\" { return }\n    Default { Write-Host \"Choix invalide\" -ForegroundColor Red }\n}"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Conditions",
+      "commande": "? :  (ternaire)",
+      "description": "PS 7 : condition simple sur une ligne",
+      "exemples": [
+        "$etat = $service.Status -eq \"Running\" ? \"Service actif\" : \"Service arrêté\""
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Boucles",
+      "commande": "foreach",
+      "description": "Parcourir chaque élément d'une collection",
+      "exemples": [
+        "foreach ($fichier in $fichiers) {\n    Write-Host \"$($fichier.Name) : $($fichier.Length) octets\"\n}"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Boucles",
+      "commande": "for / while / do…while",
+      "description": "Répéter selon un compteur ou une condition",
+      "exemples": [
+        "for ($i = 1; $i -le 5; $i++) { Write-Output \"Itération $i\" }",
+        "do { $selection = Read-Host \"Choix\" } while ($selection -ne 'q')"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Boucles",
+      "commande": "ForEach-Object -Parallel",
+      "description": "PS 7 : traiter plusieurs éléments en même temps (5 par défaut)",
+      "exemples": [
+        "1..20 | ForEach-Object -Parallel { Write-Host \"Traitement de $_\" } -ThrottleLimit 10"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Chaînage et erreurs",
+      "commande": "&&  /  ||",
+      "description": "PS 7 : exécuter la suivante si la précédente réussit (&&) ou échoue (||)",
+      "exemples": [
+        "New-Item -Path \"C:\\Sauvegarde\" -ItemType Directory && New-Item -Path \"C:\\Sauvegarde\\rapport.txt\" || Write-Host \"Erreur\""
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Chaînage et erreurs",
+      "commande": "try / catch",
+      "description": "Intercepter une erreur (-ErrorAction Stop la rend bloquante)",
+      "exemples": [
+        "try {\n    Get-Content \"C:\\Inexistant.txt\" -ErrorAction Stop\n}\ncatch {\n    Write-Host \"Erreur : $($_.Exception.Message)\" -ForegroundColor Red\n}"
+      ]
+    },
+    {
+      "module": "Scripts et PowerShell 7",
+      "categorie": "Chaînage et erreurs",
+      "commande": "Get-Error",
+      "description": "PS 7 : détails de la dernière erreur",
+      "exemples": [
+        "Get-Error"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "Get-ADUser",
+      "description": "Rechercher un ou plusieurs utilisateurs (-Properties pour plus d'infos)",
+      "exemples": [
+        "Get-ADUser -Identity jdoe",
+        "Get-ADUser -Identity jdoe -Properties Title, Department",
+        "Get-ADUser -Filter *"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "New-ADUser",
+      "description": "Créer un utilisateur (mot de passe en SecureString)",
+      "exemples": [
+        "$mdp = ConvertTo-SecureString \"Pa$$w0rd!\" -AsPlainText -Force",
+        "New-ADUser -Name \"John Doe\" -GivenName \"John\" -Surname \"Doe\" -SamAccountName \"jdoe\" -UserPrincipalName \"jdoe@example.com\" -Path \"OU=IT,DC=example,DC=com\" -AccountPassword $mdp -Enabled $true"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "Set-ADUser",
+      "description": "Modifier les propriétés d'un utilisateur",
+      "exemples": [
+        "Set-ADUser -Identity jdoe -Title \"Administrateur système\" -Department \"Informatique\""
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "Set-ADAccountPassword",
+      "description": "Changer le mot de passe d'un compte",
+      "exemples": [
+        "Set-ADAccountPassword -Identity jdoe -Reset -NewPassword (ConvertTo-SecureString \"NewP@ssw0rd\" -AsPlainText -Force)"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "Enable-ADAccount / Disable-ADAccount",
+      "description": "Activer ou désactiver un compte",
+      "exemples": [
+        "Disable-ADAccount -Identity jdoe",
+        "Enable-ADAccount -Identity jdoe",
+        "(Get-ADUser -Identity jdoe).Enabled"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Utilisateurs",
+      "commande": "Remove-ADUser",
+      "description": "Supprimer un utilisateur",
+      "exemples": [
+        "Remove-ADUser -Identity jdoe -Confirm:$false"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Get-ADGroup",
+      "description": "Rechercher un ou plusieurs groupes",
+      "exemples": [
+        "Get-ADGroup -Identity \"Informatique\"",
+        "Get-ADGroup -Filter *"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "New-ADGroup",
+      "description": "Créer un groupe (Security/Distribution ; Global/DomainLocal/Universal)",
+      "exemples": [
+        "New-ADGroup -Name \"Informatique\" -GroupCategory Security -GroupScope Global -Path \"OU=Informatique,DC=example,DC=com\""
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Get-ADGroupMember",
+      "description": "Lister les membres d'un groupe",
+      "exemples": [
+        "Get-ADGroupMember -Identity \"Informatique\""
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Add-ADGroupMember",
+      "description": "Ajouter un ou plusieurs membres à un groupe",
+      "exemples": [
+        "Add-ADGroupMember -Identity \"Informatique\" -Members jdoe, asmith"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Remove-ADGroupMember",
+      "description": "Retirer un membre d'un groupe",
+      "exemples": [
+        "Remove-ADGroupMember -Identity \"Informatique\" -Members jdoe -Confirm:$false"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Get-ADPrincipalGroupMembership",
+      "description": "Voir les groupes dont un utilisateur fait partie",
+      "exemples": [
+        "Get-ADPrincipalGroupMembership -Identity jdoe | Select-Object Name"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Groupes",
+      "commande": "Remove-ADGroup",
+      "description": "Supprimer un groupe",
+      "exemples": [
+        "Remove-ADGroup -Identity \"Informatique\" -Confirm:$false"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Unités d'organisation (OU)",
+      "commande": "Get-ADOrganizationalUnit",
+      "description": "Lister ou rechercher des OU",
+      "exemples": [
+        "Get-ADOrganizationalUnit -Filter *",
+        "Get-ADOrganizationalUnit -Filter { Name -eq \"Informatique\" }"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Unités d'organisation (OU)",
+      "commande": "New-ADOrganizationalUnit",
+      "description": "Créer une OU (-Path = DN de l'emplacement parent)",
+      "exemples": [
+        "New-ADOrganizationalUnit -Name \"Informatique\" -Path \"DC=example,DC=com\"",
+        "New-ADOrganizationalUnit -Name \"Techniciens\" -Path \"OU=Informatique,DC=example,DC=com\""
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Unités d'organisation (OU)",
+      "commande": "Move-ADObject",
+      "description": "Déplacer un utilisateur, groupe ou ordinateur vers une autre OU",
+      "exemples": [
+        "$user = Get-ADUser -Identity jdoe",
+        "Move-ADObject -Identity $user.DistinguishedName -TargetPath \"OU=Administrateurs,OU=Informatique,DC=example,DC=com\""
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Unités d'organisation (OU)",
+      "commande": "Remove-ADOrganizationalUnit",
+      "description": "Supprimer une OU (retirer d'abord la protection)",
+      "exemples": [
+        "Set-ADOrganizationalUnit -Identity \"OU=IT,DC=example,DC=com\" -ProtectedFromAccidentalDeletion $false",
+        "Remove-ADOrganizationalUnit -Identity \"OU=IT,DC=example,DC=com\" -Recursive -Confirm:$false"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Rechercher et filtrer",
+      "commande": "-Filter",
+      "description": "Filtrer selon une propriété (-eq, -like avec *)",
+      "exemples": [
+        "Get-ADUser -Filter { Name -like 'John*' }",
+        "Get-ADUser -Filter { Department -eq 'Informatique' }"
+      ]
+    },
+    {
+      "module": "Active Directory",
+      "categorie": "Rechercher et filtrer",
+      "commande": "-SearchBase",
+      "description": "Limiter la recherche à une OU",
+      "exemples": [
+        "Get-ADUser -Filter * -SearchBase \"OU=Techniciens,OU=Informatique,DC=example,DC=com\""
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Consulter",
+      "commande": "Get-GPO",
+      "description": "Afficher un GPO ou tous les GPO du domaine",
+      "exemples": [
+        "Get-GPO -All",
+        "Get-GPO -Name \"Default Domain Policy\""
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Créer / lier",
+      "commande": "New-GPO",
+      "description": "Créer un GPO (il n'est pas appliqué tant qu'il n'est pas lié)",
+      "exemples": [
+        "New-GPO -Name \"Politique Informatique\" -Comment \"Stratégies du département informatique\""
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Créer / lier",
+      "commande": "New-GPLink",
+      "description": "Lier un GPO à une OU, un domaine ou un site",
+      "exemples": [
+        "New-GPLink -Name \"Politique Informatique\" -Target \"OU=Informatique,DC=example,DC=com\" -LinkEnabled Yes"
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Créer / lier",
+      "commande": "Set-GPRegistryValue",
+      "description": "Configurer un paramètre basé sur le registre dans un GPO",
+      "exemples": [
+        "Set-GPRegistryValue -Name \"Politique Informatique\" -Key \"HKCU\\Software\\Policies\\Microsoft\\Windows\\Control Panel\\Desktop\" -ValueName \"ScreenSaveTimeOut\" -Type String -Value \"600\""
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Appliquer / supprimer",
+      "commande": "gpupdate",
+      "description": "Forcer l'application des stratégies sur le poste",
+      "exemples": [
+        "gpupdate /force"
+      ]
+    },
+    {
+      "module": "Stratégies de groupe (GPO)",
+      "categorie": "Appliquer / supprimer",
+      "commande": "Remove-GPO",
+      "description": "Supprimer un GPO",
+      "exemples": [
+        "Remove-GPO -Name \"Politique Informatique\""
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Partages",
+      "commande": "Get-SmbShare",
+      "description": "Lister les partages de l'ordinateur",
+      "exemples": [
+        "Get-SmbShare"
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Partages",
+      "commande": "New-SmbShare",
+      "description": "Partager un dossier existant",
+      "exemples": [
+        "New-SmbShare -Name \"Informatique\" -Path \"C:\\Partages\\Informatique\"",
+        "New-SmbShare -Name \"Documents\" -Path \"C:\\Partages\\Documents\" -FullAccess \"EXAMPLE\\Administrateurs\""
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Partages",
+      "commande": "Remove-SmbShare",
+      "description": "Supprimer le partage (le dossier et ses fichiers restent)",
+      "exemples": [
+        "Remove-SmbShare -Name \"Informatique\" -Force"
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Autorisations",
+      "commande": "Get-SmbShareAccess",
+      "description": "Voir les autorisations d'un partage",
+      "exemples": [
+        "Get-SmbShareAccess -Name \"Informatique\""
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Autorisations",
+      "commande": "Grant-SmbShareAccess",
+      "description": "Accorder un droit (Read, Change, Full) à un utilisateur ou un groupe",
+      "exemples": [
+        "Grant-SmbShareAccess -Name \"Informatique\" -AccountName \"EXAMPLE\\Informatique\" -AccessRight Change -Force"
+      ]
+    },
+    {
+      "module": "Partages SMB",
+      "categorie": "Autorisations",
+      "commande": "Revoke-SmbShareAccess",
+      "description": "Retirer les droits d'un compte sur un partage",
+      "exemples": [
+        "Revoke-SmbShareAccess -Name \"Informatique\" -AccountName \"Tout le monde\" -Force"
+      ]
+    },
+    {
+      "module": "Exécution à distance",
+      "categorie": "Préparer",
+      "commande": "Enable-PSRemoting",
+      "description": "Activer PowerShell Remoting (WinRM) sur l'ordinateur distant",
+      "exemples": [
+        "Enable-PSRemoting -Force"
+      ]
+    },
+    {
+      "module": "Exécution à distance",
+      "categorie": "Session interactive",
+      "commande": "Enter-PSSession / Exit-PSSession",
+      "description": "Ouvrir puis quitter une console sur l'ordinateur distant",
+      "exemples": [
+        "Enter-PSSession -ComputerName Server01",
+        "Exit-PSSession"
+      ]
+    },
+    {
+      "module": "Exécution à distance",
+      "categorie": "Sans session interactive",
+      "commande": "Invoke-Command",
+      "description": "Exécuter un bloc de code ou un script sur un ou plusieurs ordinateurs",
+      "exemples": [
+        "Invoke-Command -ComputerName Server01 -ScriptBlock { Get-Service }",
+        "Invoke-Command -ComputerName Server01, Server02 -ScriptBlock { Get-Volume }",
+        "Invoke-Command -ComputerName Server01 -FilePath \"C:\\Scripts\\Verification.ps1\""
+      ]
+    },
+    {
+      "module": "Exécution à distance",
+      "categorie": "Sans session interactive",
+      "commande": "New-PSSession / Remove-PSSession",
+      "description": "Garder une connexion ouverte pour plusieurs commandes",
+      "exemples": [
+        "$session = New-PSSession -ComputerName Server01",
+        "Invoke-Command -Session $session -ScriptBlock { Get-Process }",
+        "Remove-PSSession $session"
       ]
     }
   ]
