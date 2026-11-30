@@ -1316,6 +1316,17 @@
         "Invoke-Command -Session $session -ScriptBlock { Get-Process }",
         "Remove-PSSession $session"
       ]
+    },
+    {
+      "module": "Commandes de base",
+      "categorie": "Objets",
+      "commande": "[PSCustomObject]",
+      "description": "Créer son propre objet avec des propriétés",
+      "exemples": [
+        "$personne = [PSCustomObject]@{ Nom = \"Alice\"; Age = 30 }",
+        "$liste = @()",
+        "$liste += [PSCustomObject]@{ Nom = \"Bob\"; Age = 25 }"
+      ]
     }
   ]
 }
