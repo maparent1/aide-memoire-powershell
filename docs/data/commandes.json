@@ -898,7 +898,7 @@
       "commande": "function",
       "description": "Créer une fonction réutilisable (avec paramètres et valeur de retour)",
       "exemples": [
-        "function Carre ($nombre) {\n    return $nombre * $nombre\n}",
+        "function Carre {\n    param($nombre)\n    return $nombre * $nombre\n}",
         "Carre 5"
       ]
     },
